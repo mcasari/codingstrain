@@ -1,8 +1,15 @@
+# ❌ Properties alone — header name only, no custom sunset hints
+spring:
+  mvc:
+    apiversion:
+      use:
+        header: X-API-Version
+
+# ✅ Beans for advanced control (auto-wired into MVC)
 @Bean
 ApiVersionResolver headerVersion() {
     return request -> request.getHeader("X-API-Version");
 }
-
 @Bean
 ApiVersionDeprecationHandler deprecations() {
     return (version, response) -> {

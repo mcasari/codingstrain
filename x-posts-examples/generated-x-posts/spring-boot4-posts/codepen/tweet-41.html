@@ -138,11 +138,16 @@
 
         </style>
         <div class="carbon-local-41">
-          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot4-tips</span></div><div class="carbon-editor"><pre><code><span class="ann">@Bean</span>
+          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot4-tips</span></div><div class="carbon-editor cols"><div class="col"><pre><code><span class="pun">#</span><span class="txt"> </span><span class="pun">❌</span><span class="txt"> </span><span class="typ">Properties</span><span class="txt"> </span><span class="txt">alone</span><span class="txt"> </span><span class="pun">—</span><span class="txt"> </span><span class="txt">header</span><span class="txt"> </span><span class="txt">name</span><span class="txt"> </span><span class="txt">only</span><span class="pun">,</span><span class="txt"> </span><span class="txt">no</span><span class="txt"> </span><span class="txt">custom</span><span class="txt"> </span><span class="txt">sunset</span><span class="txt"> </span><span class="txt">hints</span>
+<span class="txt">spring</span><span class="pun">:</span>
+<span class="txt">  </span><span class="txt">mvc</span><span class="pun">:</span>
+<span class="txt">    </span><span class="txt">apiversion</span><span class="pun">:</span>
+<span class="txt">      </span><span class="txt">use</span><span class="pun">:</span>
+<span class="txt">        </span><span class="txt">header</span><span class="pun">:</span><span class="txt"> </span><span class="typ">X</span><span class="pun">-</span><span class="typ">API</span><span class="pun">-</span><span class="typ">Version</span></code></pre></div><span class="col-divider"></span><div class="col"><pre><code><span class="pun">#</span><span class="txt"> </span><span class="pun">✅</span><span class="txt"> </span><span class="typ">Beans</span><span class="txt"> </span><span class="kw">for</span><span class="txt"> </span><span class="txt">advanced</span><span class="txt"> </span><span class="met">control</span><span class="txt"> </span><span class="pun">(</span><span class="txt">auto</span><span class="pun">-</span><span class="txt">wired</span><span class="txt"> </span><span class="txt">into</span><span class="txt"> </span><span class="typ">MVC</span><span class="pun">)</span>
+<span class="ann">@Bean</span>
 <span class="typ">ApiVersionResolver</span><span class="txt"> </span><span class="met">headerVersion</span><span class="pun">(</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span>
 <span class="txt">    </span><span class="kw">return</span><span class="txt"> </span><span class="txt">request</span><span class="txt"> </span><span class="pun">-</span><span class="pun">&gt;</span><span class="txt"> </span><span class="txt">request</span><span class="pun">.</span><span class="met">getHeader</span><span class="pun">(</span><span class="str">&quot;X-API-Version&quot;</span><span class="pun">)</span><span class="pun">;</span>
 <span class="pun">}</span>
-
 <span class="ann">@Bean</span>
 <span class="typ">ApiVersionDeprecationHandler</span><span class="txt"> </span><span class="met">deprecations</span><span class="pun">(</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span>
 <span class="txt">    </span><span class="kw">return</span><span class="txt"> </span><span class="pun">(</span><span class="txt">version</span><span class="pun">,</span><span class="txt"> </span><span class="txt">response</span><span class="pun">)</span><span class="txt"> </span><span class="pun">-</span><span class="pun">&gt;</span><span class="txt"> </span><span class="pun">{</span>
@@ -151,7 +156,7 @@
 <span class="txt">            </span><span class="txt">response</span><span class="pun">.</span><span class="met">setHeader</span><span class="pun">(</span><span class="str">&quot;Sunset&quot;</span><span class="pun">,</span><span class="txt"> </span><span class="str">&quot;Sat, 01 Aug 2026 00:00:00 GMT&quot;</span><span class="pun">)</span><span class="pun">;</span>
 <span class="txt">        </span><span class="pun">}</span>
 <span class="txt">    </span><span class="pun">}</span><span class="pun">;</span>
-<span class="pun">}</span></code></pre></div></div>
+<span class="pun">}</span></code></pre></div></div></div>
         </div>
         <p class="codepen-links">
           <a href="codepen/tweet-41.html" target="_blank" rel="noopener">Open pen preview</a>

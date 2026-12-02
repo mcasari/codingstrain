@@ -1,9 +1,9 @@
-🚀 Spring Boot 4: API versioning beans for advanced control.
+💡 Spring Boot 4: Need custom API versioning? Plug in beans.
 
-✅ Provide ApiVersionResolver
+✅ ApiVersionResolver — where the version comes from
 
-✅ Optional ApiVersionParser
+✅ ApiVersionParser — how to parse and compare versions
 
-✅ ApiVersionDeprecationHandler for sunsetting
+✅ ApiVersionDeprecationHandler — Sunset / Deprecation headers
 
 #SpringBoot4 #ApiVersioning

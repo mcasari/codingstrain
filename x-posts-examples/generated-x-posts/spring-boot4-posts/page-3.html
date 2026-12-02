@@ -196,11 +196,16 @@
 
         </style>
         <div class="carbon-local-41">
-          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot4-tips</span></div><div class="carbon-editor"><pre><code><span class="ann">@Bean</span>
+          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot4-tips</span></div><div class="carbon-editor cols"><div class="col"><pre><code><span class="pun">#</span><span class="txt"> </span><span class="pun">❌</span><span class="txt"> </span><span class="typ">Properties</span><span class="txt"> </span><span class="txt">alone</span><span class="txt"> </span><span class="pun">—</span><span class="txt"> </span><span class="txt">header</span><span class="txt"> </span><span class="txt">name</span><span class="txt"> </span><span class="txt">only</span><span class="pun">,</span><span class="txt"> </span><span class="txt">no</span><span class="txt"> </span><span class="txt">custom</span><span class="txt"> </span><span class="txt">sunset</span><span class="txt"> </span><span class="txt">hints</span>
+<span class="txt">spring</span><span class="pun">:</span>
+<span class="txt">  </span><span class="txt">mvc</span><span class="pun">:</span>
+<span class="txt">    </span><span class="txt">apiversion</span><span class="pun">:</span>
+<span class="txt">      </span><span class="txt">use</span><span class="pun">:</span>
+<span class="txt">        </span><span class="txt">header</span><span class="pun">:</span><span class="txt"> </span><span class="typ">X</span><span class="pun">-</span><span class="typ">API</span><span class="pun">-</span><span class="typ">Version</span></code></pre></div><span class="col-divider"></span><div class="col"><pre><code><span class="pun">#</span><span class="txt"> </span><span class="pun">✅</span><span class="txt"> </span><span class="typ">Beans</span><span class="txt"> </span><span class="kw">for</span><span class="txt"> </span><span class="txt">advanced</span><span class="txt"> </span><span class="met">control</span><span class="txt"> </span><span class="pun">(</span><span class="txt">auto</span><span class="pun">-</span><span class="txt">wired</span><span class="txt"> </span><span class="txt">into</span><span class="txt"> </span><span class="typ">MVC</span><span class="pun">)</span>
+<span class="ann">@Bean</span>
 <span class="typ">ApiVersionResolver</span><span class="txt"> </span><span class="met">headerVersion</span><span class="pun">(</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span>
 <span class="txt">    </span><span class="kw">return</span><span class="txt"> </span><span class="txt">request</span><span class="txt"> </span><span class="pun">-</span><span class="pun">&gt;</span><span class="txt"> </span><span class="txt">request</span><span class="pun">.</span><span class="met">getHeader</span><span class="pun">(</span><span class="str">&quot;X-API-Version&quot;</span><span class="pun">)</span><span class="pun">;</span>
 <span class="pun">}</span>
-
 <span class="ann">@Bean</span>
 <span class="typ">ApiVersionDeprecationHandler</span><span class="txt"> </span><span class="met">deprecations</span><span class="pun">(</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span>
 <span class="txt">    </span><span class="kw">return</span><span class="txt"> </span><span class="pun">(</span><span class="txt">version</span><span class="pun">,</span><span class="txt"> </span><span class="txt">response</span><span class="pun">)</span><span class="txt"> </span><span class="pun">-</span><span class="pun">&gt;</span><span class="txt"> </span><span class="pun">{</span>
@@ -209,21 +214,21 @@
 <span class="txt">            </span><span class="txt">response</span><span class="pun">.</span><span class="met">setHeader</span><span class="pun">(</span><span class="str">&quot;Sunset&quot;</span><span class="pun">,</span><span class="txt"> </span><span class="str">&quot;Sat, 01 Aug 2026 00:00:00 GMT&quot;</span><span class="pun">)</span><span class="pun">;</span>
 <span class="txt">        </span><span class="pun">}</span>
 <span class="txt">    </span><span class="pun">}</span><span class="pun">;</span>
-<span class="pun">}</span></code></pre></div></div>
+<span class="pun">}</span></code></pre></div></div></div>
         </div>
         <p class="codepen-links">
           <a href="codepen/tweet-41.html" target="_blank" rel="noopener">Open pen preview</a>
           · <a href="https://codepen.io/pen/" target="_blank" rel="noopener">New pen on CodePen</a>
         </p>
       </div>
-      <p class="tweet-copy-label">Copy for X <span class="x-char-count">(194/280)</span></p>
-      <textarea class="tweet-copy" id="tweet-copy-41" readonly rows="10">🚀 Spring Boot 4: API versioning beans for advanced control.
+      <p class="tweet-copy-label">Copy for X <span class="x-char-count">(260/280)</span></p>
+      <textarea class="tweet-copy" id="tweet-copy-41" readonly rows="10">💡 Spring Boot 4: Need custom API versioning? Plug in beans.
 
-✅ Provide ApiVersionResolver
+✅ ApiVersionResolver — where the version comes from
 
-✅ Optional ApiVersionParser
+✅ ApiVersionParser — how to parse and compare versions
 
-✅ ApiVersionDeprecationHandler for sunsetting
+✅ ApiVersionDeprecationHandler — Sunset / Deprecation headers
 
 #SpringBoot4 #ApiVersioning</textarea>
       <p class="copy-row">
@@ -1425,7 +1430,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0.5rem;
-            min-height: 780px;
+            min-height: 720px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 12px;
             display: flex;
@@ -1433,7 +1438,7 @@
           }
           .carbon-local-49 .carbon {
             flex: 1;
-            min-height: 764px;
+            min-height: 704px;
             max-width: none;
           }
           .carbon {
@@ -1541,37 +1546,33 @@
 
         </style>
         <div class="carbon-local-49">
-          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot4-tips</span></div><div class="carbon-editor"><pre><code><span class="com">// Mental model for Boot 4 upgrades:</span>
-<span class="com">// 1) Java 17+ (21/25 recommended)</span>
-<span class="com">// 2) spring-boot-starter-web → webmvc</span>
-<span class="com">// 3) Jackson 3 (JsonMapper) / tools.jackson.*</span>
-<span class="com">// 4) @MockBean → @MockitoBean</span>
-<span class="com">// 5) Add tech starters (flyway, restclient, otel, …)</span>
-<span class="com">// 6) Run with spring-boot-properties-migrator</span>
-<span class="com">// 7) Replace TestRestTemplate with RestTestClient</span>
-
-<span class="ann">@SpringBootApplication</span>
-<span class="kw">public</span><span class="txt"> </span><span class="kw">class</span><span class="txt"> </span><span class="typ">Application</span><span class="txt"> </span><span class="pun">{</span>
-<span class="txt">    </span><span class="kw">public</span><span class="txt"> </span><span class="kw">static</span><span class="txt"> </span><span class="kw">void</span><span class="txt"> </span><span class="met">main</span><span class="pun">(</span><span class="typ">String</span><span class="pun">[</span><span class="pun">]</span><span class="txt"> </span><span class="txt">args</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span>
-<span class="txt">        </span><span class="typ">SpringApplication</span><span class="pun">.</span><span class="met">run</span><span class="pun">(</span><span class="typ">Application</span><span class="pun">.</span><span class="kw">class</span><span class="pun">,</span><span class="txt"> </span><span class="txt">args</span><span class="pun">)</span><span class="pun">;</span>
-<span class="txt">    </span><span class="pun">}</span>
-<span class="pun">}</span></code></pre></div></div>
+          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot4-tips</span></div><div class="carbon-editor cols"><div class="col"><pre><code><span class="pun">#</span><span class="txt"> </span><span class="pun">❌</span><span class="txt"> </span><span class="typ">Boot</span><span class="txt"> </span><span class="num">3</span><span class="txt"> </span><span class="txt">habits</span><span class="txt"> </span><span class="txt">that</span><span class="txt"> </span><span class="kw">break</span><span class="txt"> </span><span class="txt">on</span><span class="txt"> </span><span class="typ">Boot</span><span class="txt"> </span><span class="num">4</span>
+<span class="pun">#</span><span class="txt"> </span><span class="txt">spring</span><span class="pun">-</span><span class="txt">boot</span><span class="pun">-</span><span class="txt">starter</span><span class="pun">-</span><span class="txt">web</span><span class="txt">          </span><span class="pun">→</span><span class="txt"> </span><span class="txt">use</span><span class="txt"> </span><span class="txt">starter</span><span class="pun">-</span><span class="txt">webmvc</span>
+<span class="pun">#</span><span class="txt"> </span><span class="txt">com</span><span class="pun">.</span><span class="txt">fasterxml</span><span class="pun">.</span><span class="txt">jackson</span><span class="pun">.</span><span class="pun">*</span><span class="txt">          </span><span class="pun">→</span><span class="txt"> </span><span class="txt">tools</span><span class="pun">.</span><span class="txt">jackson</span><span class="pun">.</span><span class="pun">*</span><span class="txt"> </span><span class="pun">(</span><span class="typ">Jackson</span><span class="txt"> </span><span class="num">3</span><span class="pun">)</span>
+<span class="pun">#</span><span class="txt"> </span><span class="ann">@MockBean</span><span class="txt"> </span><span class="pun">/</span><span class="txt"> </span><span class="typ">TestRestTemplate</span><span class="txt">     </span><span class="pun">→</span><span class="txt"> </span><span class="ann">@MockitoBean</span><span class="txt"> </span><span class="pun">/</span><span class="txt"> </span><span class="typ">RestTestClient</span>
+<span class="pun">#</span><span class="txt"> </span><span class="txt">flyway</span><span class="pun">-</span><span class="txt">core</span><span class="txt"> </span><span class="txt">alone</span><span class="txt">                </span><span class="pun">→</span><span class="txt"> </span><span class="txt">spring</span><span class="pun">-</span><span class="txt">boot</span><span class="pun">-</span><span class="txt">starter</span><span class="pun">-</span><span class="txt">flyway</span></code></pre></div><span class="col-divider"></span><div class="col"><pre><code><span class="pun">#</span><span class="txt"> </span><span class="pun">✅</span><span class="txt"> </span><span class="typ">Upgrade</span><span class="txt"> </span><span class="txt">checklist</span>
+<span class="pun">#</span><span class="txt"> </span><span class="num">1</span><span class="pun">)</span><span class="txt"> </span><span class="typ">Java</span><span class="txt"> </span><span class="num">17</span><span class="pun">+</span><span class="txt"> </span><span class="pun">(</span><span class="num">21</span><span class="pun">/</span><span class="num">25</span><span class="txt"> </span><span class="txt">recommended</span><span class="pun">)</span>
+<span class="pun">#</span><span class="txt"> </span><span class="num">2</span><span class="pun">)</span><span class="txt"> </span><span class="typ">Rename</span><span class="txt"> </span><span class="met">starters</span><span class="txt"> </span><span class="pun">(</span><span class="txt">web</span><span class="txt"> </span><span class="pun">→</span><span class="txt"> </span><span class="txt">webmvc</span><span class="pun">,</span><span class="txt"> </span><span class="pun">…</span><span class="pun">)</span>
+<span class="pun">#</span><span class="txt"> </span><span class="num">3</span><span class="pun">)</span><span class="txt"> </span><span class="typ">Jackson</span><span class="txt"> </span><span class="num">3</span><span class="txt"> </span><span class="pun">(</span><span class="typ">JsonMapper</span><span class="pun">)</span>
+<span class="pun">#</span><span class="txt"> </span><span class="num">4</span><span class="pun">)</span><span class="txt"> </span><span class="typ">Add</span><span class="txt"> </span><span class="txt">tech</span><span class="txt"> </span><span class="met">starters</span><span class="txt"> </span><span class="pun">(</span><span class="txt">flyway</span><span class="pun">,</span><span class="txt"> </span><span class="txt">restclient</span><span class="pun">,</span><span class="txt"> </span><span class="txt">otel</span><span class="pun">)</span>
+<span class="pun">#</span><span class="txt"> </span><span class="num">5</span><span class="pun">)</span><span class="txt"> </span><span class="typ">Run</span><span class="txt"> </span><span class="txt">spring</span><span class="pun">-</span><span class="txt">boot</span><span class="pun">-</span><span class="txt">properties</span><span class="pun">-</span><span class="txt">migrator</span>
+<span class="pun">#</span><span class="txt"> </span><span class="num">6</span><span class="pun">)</span><span class="txt"> </span><span class="typ">Retarget</span><span class="txt"> </span><span class="txt">tests</span><span class="txt"> </span><span class="txt">to</span><span class="txt"> </span><span class="typ">RestTestClient</span></code></pre></div></div></div>
         </div>
         <p class="codepen-links">
           <a href="codepen/tweet-49.html" target="_blank" rel="noopener">Open pen preview</a>
           · <a href="https://codepen.io/pen/" target="_blank" rel="noopener">New pen on CodePen</a>
         </p>
       </div>
-      <p class="tweet-copy-label">Copy for X <span class="x-char-count">(252/280)</span></p>
-      <textarea class="tweet-copy" id="tweet-copy-49" readonly rows="10">🚀 Spring Boot 4: Built on Spring Framework 7 — foundations matter.
+      <p class="tweet-copy-label">Copy for X <span class="x-char-count">(277/280)</span></p>
+      <textarea class="tweet-copy" id="tweet-copy-49" readonly rows="10">💡 Spring Boot 4 rides Spring Framework 7 — plan the upgrade, don’t just bump the version.
 
-✅ HTTP Service Clients + API versioning land in Boot
+✅ New: HTTP Service Clients + built-in API versioning
 
-✅ JSpecify null-safety across the portfolio
+✅ JSpecify null-safety across the Spring portfolio
 
-✅ Plan starter renames + Jackson 3 before you upgrade
+✅ Expect starter renames, Jackson 3, and test API shifts
 
-#SpringBoot4 #SpringFramework7</textarea>
+#SpringBoot4 #Upgrade</textarea>
       <p class="copy-row">
         <button type="button" class="copy-x-btn" data-target="tweet-copy-49">Copy for X</button>
         <span class="copy-status" aria-live="polite"></span>
