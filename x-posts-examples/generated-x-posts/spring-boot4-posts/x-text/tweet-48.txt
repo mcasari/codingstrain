@@ -1,9 +1,9 @@
-🚀 Spring Boot 4: Spock integration removed (Groovy 5).
+💡 Spring Boot 4.0 dropped Spock support — Groovy 5 came first.
 
-✅ Spock isn’t ready for Groovy 5 yet
+✅ Spock wasn’t ready for Groovy 5 when Boot 4.0 shipped
 
-✅ Prefer JUnit 5 + AssertJ for Boot 4 tests
+✅ Prefer JUnit 5 + AssertJ for Boot 4.0 tests
 
-✅ Keep Spock suites on Boot 3.5 until Spock catches up
+✅ Spock returns in Boot 4.1 with Spock 2.4 / Groovy 5
 
 #SpringBoot4 #Testing

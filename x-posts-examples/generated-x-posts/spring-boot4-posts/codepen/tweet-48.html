@@ -22,7 +22,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0.5rem;
-            min-height: 744px;
+            min-height: 720px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 12px;
             display: flex;
@@ -30,7 +30,7 @@
           }
           .carbon-local-48 .carbon {
             flex: 1;
-            min-height: 728px;
+            min-height: 704px;
             max-width: none;
           }
           .carbon {
@@ -138,20 +138,21 @@
 
         </style>
         <div class="carbon-local-48">
-          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot4-tips</span></div><div class="carbon-editor"><pre><code><span class="com">// ✅ Boot 4 default test stack</span>
+          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot4-tips</span></div><div class="carbon-editor cols"><div class="col"><pre><code><span class="com">// ❌ Spock specs — Boot 4.0 no longer integrates them</span>
+<span class="com">// class PricingSpec extends Specification {</span>
+<span class="com">//     def &quot;VIP discount&quot;() { ... }</span>
+<span class="com">// }</span></code></pre></div><span class="col-divider"></span><div class="col"><pre><code><span class="com">// ✅ Boot 4.0 default stack — JUnit 5 + AssertJ</span>
 <span class="ann">@SpringBootTest</span>
 <span class="kw">class</span><span class="txt"> </span><span class="typ">PricingServiceTest</span><span class="txt"> </span><span class="pun">{</span>
-
 <span class="txt">    </span><span class="ann">@Autowired</span><span class="txt"> </span><span class="typ">PricingService</span><span class="txt"> </span><span class="txt">pricing</span><span class="pun">;</span>
-
 <span class="txt">    </span><span class="ann">@Test</span>
 <span class="txt">    </span><span class="kw">void</span><span class="txt"> </span><span class="met">discounts</span><span class="pun">(</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span>
 <span class="txt">        </span><span class="met">assertThat</span><span class="pun">(</span><span class="txt">pricing</span><span class="pun">.</span><span class="met">discount</span><span class="pun">(</span><span class="num">100</span><span class="pun">,</span><span class="txt"> </span><span class="str">&quot;VIP&quot;</span><span class="pun">)</span><span class="pun">)</span>
 <span class="txt">            </span><span class="pun">.</span><span class="met">isEqualByComparingTo</span><span class="pun">(</span><span class="str">&quot;90.00&quot;</span><span class="pun">)</span><span class="pun">;</span>
 <span class="txt">    </span><span class="pun">}</span>
 <span class="pun">}</span>
-
-<span class="com">// spring-boot-starter-webmvc-test (pulls JUnit 5, AssertJ, Mockito)</span></code></pre></div></div>
+<span class="com">// spring-boot-starter-webmvc-test</span>
+<span class="com">// Boot 4.1+: Spock 2.4-groovy-5.0 support restored</span></code></pre></div></div></div>
         </div>
         <p class="codepen-links">
           <a href="codepen/tweet-48.html" target="_blank" rel="noopener">Open pen preview</a>
