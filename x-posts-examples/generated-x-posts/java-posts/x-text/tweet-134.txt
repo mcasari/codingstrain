@@ -1,5 +1,9 @@
-🚀 Open/Closed Principle (OCP): OCP is a SOLID principle that states classes should be open for extension but closed for modification.
+💡 Open/Closed: extend behavior — don’t keep editing the same class.
 
-✅Instead of touching existing implementation, you should use Java interfaces and inheritance to add new behavior.
+✅ Open for extension: add a new type, not a new if
 
-#Java #JavaDev
+✅ Closed for modification: leave working code alone
+
+✅ Prefer interfaces / strategies over growing switch blocks
+
+#Java #SOLID
