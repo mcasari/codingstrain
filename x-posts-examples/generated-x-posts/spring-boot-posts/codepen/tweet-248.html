@@ -138,13 +138,23 @@
 
         </style>
         <div class="carbon-local-248">
-          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot-tips</span></div><div class="carbon-editor"><pre><code><span class="com">// 🚀 Spring Boot: You can handle CORS globally with a WebMvcConfigurer</span>
-<span class="com">//</span>
-<span class="com">// ✅CORS is the mechanism that allows a web application on one domain (origin) to access resources from a different domain.</span>
-<span class="com">//</span>
-<span class="com">// ✅ #SpringBoot #SoftwareDevelopment</span>
-<span class="com">//</span>
-<span class="com">// ✅ Runnable sample: `spring-boot-tips`</span></code></pre></div></div>
+          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot-tips</span></div><div class="carbon-editor cols"><div class="col"><pre><code><span class="com">// ❌ CORS sprinkled on every controller</span>
+<span class="ann">@RestController</span>
+<span class="ann">@CrossOrigin</span><span class="pun">(</span><span class="txt">origins</span><span class="txt"> </span><span class="pun">=</span><span class="txt"> </span><span class="str">&quot;http://localhost:3000&quot;</span><span class="pun">)</span>
+<span class="kw">class</span><span class="txt"> </span><span class="typ">OrderController</span><span class="txt"> </span><span class="pun">{</span>
+<span class="txt">    </span><span class="ann">@GetMapping</span><span class="pun">(</span><span class="str">&quot;/orders&quot;</span><span class="pun">)</span>
+<span class="txt">    </span><span class="typ">List</span><span class="pun">&lt;</span><span class="typ">Order</span><span class="pun">&gt;</span><span class="txt"> </span><span class="met">list</span><span class="pun">(</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span><span class="txt"> </span><span class="kw">return</span><span class="txt"> </span><span class="txt">orders</span><span class="pun">.</span><span class="met">findAll</span><span class="pun">(</span><span class="pun">)</span><span class="pun">;</span><span class="txt"> </span><span class="pun">}</span>
+<span class="pun">}</span></code></pre></div><span class="col-divider"></span><div class="col"><pre><code><span class="com">// ✅ One global policy via WebMvcConfigurer</span>
+<span class="ann">@Configuration</span>
+<span class="kw">class</span><span class="txt"> </span><span class="typ">CorsConfig</span><span class="txt"> </span><span class="kw">implements</span><span class="txt"> </span><span class="typ">WebMvcConfigurer</span><span class="txt"> </span><span class="pun">{</span>
+<span class="txt">    </span><span class="ann">@Override</span>
+<span class="txt">    </span><span class="kw">public</span><span class="txt"> </span><span class="kw">void</span><span class="txt"> </span><span class="met">addCorsMappings</span><span class="pun">(</span><span class="typ">CorsRegistry</span><span class="txt"> </span><span class="txt">registry</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span>
+<span class="txt">        </span><span class="txt">registry</span><span class="pun">.</span><span class="met">addMapping</span><span class="pun">(</span><span class="str">&quot;/api/**&quot;</span><span class="pun">)</span>
+<span class="txt">            </span><span class="pun">.</span><span class="met">allowedOrigins</span><span class="pun">(</span><span class="str">&quot;http://localhost:3000&quot;</span><span class="pun">)</span>
+<span class="txt">            </span><span class="pun">.</span><span class="met">allowedMethods</span><span class="pun">(</span><span class="str">&quot;GET&quot;</span><span class="pun">,</span><span class="txt"> </span><span class="str">&quot;POST&quot;</span><span class="pun">,</span><span class="txt"> </span><span class="str">&quot;PUT&quot;</span><span class="pun">,</span><span class="txt"> </span><span class="str">&quot;DELETE&quot;</span><span class="pun">)</span>
+<span class="txt">            </span><span class="pun">.</span><span class="met">allowCredentials</span><span class="pun">(</span><span class="kw">true</span><span class="pun">)</span><span class="pun">;</span>
+<span class="txt">    </span><span class="pun">}</span>
+<span class="pun">}</span></code></pre></div></div></div>
         </div>
         <p class="codepen-links">
           <a href="codepen/tweet-248.html" target="_blank" rel="noopener">Open pen preview</a>

@@ -1,7 +1,9 @@
-🚀 Spring Boot: You can handle CORS globally with a WebMvcConfigurer
+💡 Configure CORS once with WebMvcConfigurer — skip @CrossOrigin spam.
 
-✅CORS is the mechanism that allows a web application on one domain (origin) to access resources from a different domain.
+✅ Browsers block cross-origin API calls unless you allow them
 
-✅ #SpringBoot #SoftwareDevelopment
+✅ One global mapping beats annotating every controller
 
-#SpringBoot #SoftwareDevelopment
+✅ Lock origins/methods — never open * with credentials
+
+#SpringBoot #CORS
