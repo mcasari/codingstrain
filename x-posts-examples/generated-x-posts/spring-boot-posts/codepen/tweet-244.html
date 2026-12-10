@@ -138,13 +138,23 @@
 
         </style>
         <div class="carbon-local-244">
-          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot-tips</span></div><div class="carbon-editor"><pre><code><span class="com">// 🚀 Spring Boot: Better use SpringBootTest.WebEnvironment.RANDOM_PORT  instead of hardcoding ports in tests to avoid conflicts.</span>
-<span class="com">//</span>
-<span class="com">// ✅ #SpringBoot #JavaDev</span>
-<span class="com">//</span>
-<span class="com">// ✅ Runnable sample: `spring-boot-tips`</span>
-<span class="com">//</span>
-<span class="com">// ✅ Architecture diagram + Carbon CodePen below</span></code></pre></div></div>
+          <div class="carbon"><div class="carbon-titlebar"><span class="carbon-dot red"></span><span class="carbon-dot yellow"></span><span class="carbon-dot green"></span><span class="carbon-module">spring-boot-tips</span></div><div class="carbon-editor cols"><div class="col"><pre><code><span class="com">// ❌ Fixed port — clashes in CI / parallel suites</span>
+<span class="ann">@SpringBootTest</span><span class="pun">(</span><span class="txt">webEnvironment</span><span class="txt"> </span><span class="pun">=</span><span class="txt"> </span><span class="typ">DEFINED_PORT</span><span class="pun">)</span><span class="txt"> </span><span class="com">// server.port=8080</span>
+<span class="kw">class</span><span class="txt"> </span><span class="typ">OrderApiTest</span><span class="txt"> </span><span class="pun">{</span>
+<span class="txt">    </span><span class="typ">RestClient</span><span class="txt"> </span><span class="txt">client</span><span class="txt"> </span><span class="pun">=</span><span class="txt"> </span><span class="typ">RestClient</span><span class="pun">.</span><span class="met">create</span><span class="pun">(</span><span class="str">&quot;http://localhost:8080&quot;</span><span class="pun">)</span><span class="pun">;</span>
+<span class="pun">}</span></code></pre></div><span class="col-divider"></span><div class="col"><pre><code><span class="com">// ✅ RANDOM_PORT + @LocalServerPort</span>
+<span class="ann">@SpringBootTest</span><span class="pun">(</span><span class="txt">webEnvironment</span><span class="txt"> </span><span class="pun">=</span><span class="txt"> </span><span class="typ">RANDOM_PORT</span><span class="pun">)</span>
+<span class="kw">class</span><span class="txt"> </span><span class="typ">OrderApiTest</span><span class="txt"> </span><span class="pun">{</span>
+<span class="txt">    </span><span class="ann">@LocalServerPort</span><span class="txt"> </span><span class="kw">int</span><span class="txt"> </span><span class="txt">port</span><span class="pun">;</span>
+<span class="txt">    </span><span class="ann">@Autowired</span><span class="txt"> </span><span class="typ">TestRestTemplate</span><span class="txt"> </span><span class="txt">http</span><span class="pun">;</span>
+
+<span class="txt">    </span><span class="ann">@Test</span>
+<span class="txt">    </span><span class="kw">void</span><span class="txt"> </span><span class="met">listsOrders</span><span class="pun">(</span><span class="pun">)</span><span class="txt"> </span><span class="pun">{</span>
+<span class="txt">        </span><span class="kw">var</span><span class="txt"> </span><span class="txt">res</span><span class="txt"> </span><span class="pun">=</span><span class="txt"> </span><span class="txt">http</span><span class="pun">.</span><span class="met">getForEntity</span><span class="pun">(</span>
+<span class="txt">            </span><span class="str">&quot;http://localhost:&quot;</span><span class="txt"> </span><span class="pun">+</span><span class="txt"> </span><span class="txt">port</span><span class="txt"> </span><span class="pun">+</span><span class="txt"> </span><span class="str">&quot;/orders&quot;</span><span class="pun">,</span><span class="txt"> </span><span class="typ">Order</span><span class="pun">[</span><span class="pun">]</span><span class="pun">.</span><span class="kw">class</span><span class="pun">)</span><span class="pun">;</span>
+<span class="txt">        </span><span class="met">assertThat</span><span class="pun">(</span><span class="txt">res</span><span class="pun">.</span><span class="met">getStatusCode</span><span class="pun">(</span><span class="pun">)</span><span class="pun">.</span><span class="met">is2xxSuccessful</span><span class="pun">(</span><span class="pun">)</span><span class="pun">)</span><span class="pun">.</span><span class="met">isTrue</span><span class="pun">(</span><span class="pun">)</span><span class="pun">;</span>
+<span class="txt">    </span><span class="pun">}</span>
+<span class="pun">}</span></code></pre></div></div></div>
         </div>
         <p class="codepen-links">
           <a href="codepen/tweet-244.html" target="_blank" rel="noopener">Open pen preview</a>

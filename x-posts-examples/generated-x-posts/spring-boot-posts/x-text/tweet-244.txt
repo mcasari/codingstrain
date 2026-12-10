@@ -1,5 +1,9 @@
-🚀 Spring Boot: Better use SpringBootTest.WebEnvironment.RANDOM_PORT  instead of hardcoding ports in tests to avoid conflicts.
+💡 Use RANDOM_PORT in @SpringBootTest — stop hardcoding 8080.
 
-✅ #SpringBoot #JavaDev
+✅ Avoids “port already in use” when tests run in parallel
 
-#SpringBoot #JavaDev
+✅ Inject the real port with @LocalServerPort
+
+✅ Still a full HTTP server — good for RestClient / browser flows
+
+#SpringBoot #Testing
